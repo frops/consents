@@ -9,264 +9,185 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fafafa;
+      color: #111;
       margin: 0;
-      min-height: 100vh;
     }
 
-    /* ── Header ── */
-    .site-header {
-      background: #1e293b;
-      color: #fff;
+    header {
+      border-bottom: 1px solid #e0e0e0;
       padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .site-header h1 { margin: 0; font-size: 17px; font-weight: 600; }
-    .site-header nav a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .site-header nav a:hover { color: #fff; }
-
-    /* ── Main grid ── */
-    main {
-      max-width: 820px;
-      margin: 40px auto;
-      padding: 0 20px;
-      display: grid;
-      gap: 20px;
-    }
-
-    /* ── Cards ── */
-    .card {
       background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 24px;
     }
-    .card-title {
-      margin: 0 0 16px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #1e293b;
-    }
+    header span { font-size: 15px; font-weight: 600; }
+    header a { font-size: 13px; color: #888; text-decoration: none; cursor: pointer; }
+    header a:hover { color: #111; }
 
-    /* ── Status list ── */
-    #status-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    main {
+      max-width: 560px;
+      margin: 48px auto;
+      padding: 0 24px;
       display: flex;
       flex-direction: column;
-      gap: 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      overflow: hidden;
+      gap: 16px;
     }
+
+    .block {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .block-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #888;
+      margin: 0 0 14px;
+    }
+
+    /* Status */
+    #status-list { list-style: none; margin: 0; padding: 0; }
     #status-list li {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      border-bottom: 1px solid #f1f5f9;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
     }
     #status-list li:last-child { border-bottom: none; }
-    #status-list .cat-name { flex: 1; color: #1e293b; font-weight: 500; }
-    #status-list .cat-desc { flex: 2; color: #64748b; font-size: 13px; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge::before {
-      content: '';
-      display: block;
-      width: 6px;
-      height: 6px;
+    #status-list .cat { color: #111; }
+    .dot {
+      width: 6px; height: 6px;
       border-radius: 50%;
+      display: inline-block;
     }
-    .badge--yes { background: #dcfce7; color: #15803d; }
-    .badge--yes::before { background: #22c55e; }
-    .badge--no  { background: #fee2e2; color: #b91c1c; }
-    .badge--no::before  { background: #ef4444; }
-    .badge--pending { background: #fef9c3; color: #854d0e; }
-    .badge--pending::before { background: #eab308; }
+    .dot--yes { background: #111; }
+    .dot--no  { background: #ddd; }
+    .status-text { color: #888; font-size: 12px; display: flex; align-items: center; gap: 6px; }
 
-    /* ── Buttons row ── */
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .demo-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      color: #111;
       cursor: pointer;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #1e293b;
-      transition: background .15s, border-color .15s;
+      font-family: inherit;
     }
-    .demo-btn:hover { background: #e2e8f0; }
-    .demo-btn--primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .demo-btn--primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
-    .demo-btn--danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-    .demo-btn--danger:hover { background: #fecaca; }
+    .demo-btn:hover { background: #f5f5f5; }
+    .demo-btn--reset { color: #888; }
 
-    /* ── Log ── */
+    /* Log */
     #event-log {
-      background: #0f172a;
-      color: #94a3b8;
-      border-radius: 8px;
-      padding: 14px 16px;
       font-family: "SF Mono", "Fira Code", monospace;
-      font-size: 12px;
-      line-height: 1.7;
-      max-height: 200px;
+      font-size: 11px;
+      line-height: 1.8;
+      color: #888;
+      background: #fafafa;
+      border-radius: 2px;
+      max-height: 160px;
       overflow-y: auto;
       white-space: pre-wrap;
-      word-break: break-all;
     }
-    #event-log .log-ts { color: #475569; }
-    #event-log .log-key { color: #7dd3fc; }
-    #event-log .log-true { color: #86efac; }
-    #event-log .log-false { color: #fca5a5; }
-
-    .undecided-note {
-      font-size: 13px;
-      color: #64748b;
-      font-style: italic;
-    }
+    .log-key { color: #111; }
+    .log-true { color: #111; font-weight: 600; }
+    .log-false { color: #ccc; }
+    .log-ts { color: #ccc; }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <h1>Мой сайт</h1>
-    <nav>
-      <a onclick="ConsentManager.openSettings()">Настройки cookies</a>
-    </nav>
+  <header>
+    <span>Demo</span>
+    <a onclick="ConsentManager.openSettings()">Настройки cookies</a>
   </header>
 
   <main>
-
-    <!-- Status -->
-    <div class="card">
-      <p class="card-title">Статус согласий</p>
+    <div class="block">
+      <p class="block-label">Согласия</p>
       <ul id="status-list">
-        <li><span class="undecided-note">Ожидание решения пользователя…</span></li>
+        <li><span style="color:#888;font-size:13px">Ожидание…</span></li>
       </ul>
     </div>
 
-    <!-- Actions -->
-    <div class="card">
-      <p class="card-title">Демо-действия</p>
+    <div class="block">
+      <p class="block-label">Управление</p>
       <div class="btn-row">
-        <button class="demo-btn demo-btn--primary" onclick="ConsentManager.openSettings()">
-          Открыть настройки
-        </button>
-        <button class="demo-btn demo-btn--danger" onclick="resetDemo()">
-          Сбросить согласие
-        </button>
+        <button class="demo-btn" onclick="ConsentManager.openSettings()">Открыть настройки</button>
+        <button class="demo-btn demo-btn--reset" onclick="resetDemo()">Сбросить</button>
       </div>
     </div>
 
-    <!-- Event log -->
-    <div class="card">
-      <p class="card-title">Лог событий onChange</p>
+    <div class="block">
+      <p class="block-label">Лог</p>
       <div id="event-log">// ожидание события…</div>
     </div>
-
   </main>
 
   <script src="src/consent.js"></script>
   <script>
     var LABELS = {
-      necessary: 'Необходимые',
-      analytics:  'Аналитика',
-      marketing:  'Маркетинг',
-      preferences:'Настройки',
+      necessary:   'Необходимые',
+      analytics:   'Аналитика',
+      marketing:   'Маркетинг',
+      preferences: 'Настройки',
     };
 
-    /* ── Render status table ── */
     function renderStatus(choices) {
       var list = document.getElementById('status-list');
-
       if (!choices) {
-        list.innerHTML = '<li><span class="undecided-note">Пользователь ещё не принял решение</span></li>';
+        list.innerHTML = '<li><span style="color:#888;font-size:13px">Не решено</span></li>';
         return;
       }
-
       list.innerHTML = Object.keys(LABELS).map(function (cat) {
-        var allowed = ConsentManager.hasConsent(cat);
-        return (
-          '<li>' +
-            '<span class="cat-name">' + LABELS[cat] + '</span>' +
-            '<span class="badge ' + (allowed ? 'badge--yes' : 'badge--no') + '">' +
-              (allowed ? 'Разрешено' : 'Запрещено') +
-            '</span>' +
-          '</li>'
-        );
+        var on = ConsentManager.hasConsent(cat);
+        return '<li>' +
+          '<span class="cat">' + LABELS[cat] + '</span>' +
+          '<span class="status-text">' +
+            '<span class="dot dot--' + (on ? 'yes' : 'no') + '"></span>' +
+            (on ? 'включено' : 'выключено') +
+          '</span>' +
+        '</li>';
       }).join('');
     }
 
-    /* ── Render event log ── */
     function appendLog(choices) {
       var log = document.getElementById('event-log');
       var ts = new Date().toLocaleTimeString('ru-RU');
-
       if (!choices) {
-        log.innerHTML = '<span class="log-ts">' + ts + '</span>  consent reset — no decision yet\n' + log.innerHTML;
+        log.innerHTML = '<span class="log-ts">' + ts + '</span>  reset\n\n' + log.innerHTML;
         return;
       }
-
       var lines = Object.keys(choices).map(function (k) {
         var v = choices[k];
-        return (
-          '  <span class="log-key">' + k + '</span>: ' +
-          (v
-            ? '<span class="log-true">true</span>'
-            : '<span class="log-false">false</span>')
-        );
+        return '  <span class="log-key">' + k + '</span>: ' +
+          (v ? '<span class="log-true">true</span>' : '<span class="log-false">false</span>');
       });
-
       log.innerHTML =
-        '<span class="log-ts">' + ts + '</span>  onChange({\n' +
-        lines.join(',\n') +
-        '\n})\n\n' +
-        log.innerHTML;
+        '<span class="log-ts">' + ts + '</span>  {\n' +
+        lines.join(',\n') + '\n}\n\n' + log.innerHTML;
     }
 
-    /* ── Subscribe ── */
     ConsentManager.onChange(function (choices) {
       renderStatus(choices);
       appendLog(choices);
     });
 
-    /* ── Init ── */
     ConsentManager.init();
 
-    /* ── Render immediately if already decided ── */
     var initial = ConsentManager.getAll();
     if (initial) renderStatus(initial);
 
-    /* ── Reset helper ── */
     function resetDemo() {
       ConsentManager.reset();
       renderStatus(null);
