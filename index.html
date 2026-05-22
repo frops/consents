@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,7 +51,6 @@
       margin: 0 0 14px;
     }
 
-    /* Status */
     #status-list { list-style: none; margin: 0; padding: 0; }
     #status-list li {
       display: flex;
@@ -63,16 +62,11 @@
     }
     #status-list li:last-child { border-bottom: none; }
     #status-list .cat { color: #111; }
-    .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
     .dot--yes { background: #111; }
     .dot--no  { background: #ddd; }
     .status-text { color: #888; font-size: 12px; display: flex; align-items: center; gap: 6px; }
 
-    /* Buttons */
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .demo-btn {
       font-size: 13px;
@@ -87,7 +81,6 @@
     .demo-btn:hover { background: #f5f5f5; }
     .demo-btn--reset { color: #888; }
 
-    /* Log */
     #event-log {
       font-family: "SF Mono", "Fira Code", monospace;
       font-size: 11px;
@@ -109,44 +102,44 @@
 
   <header>
     <span>Demo</span>
-    <a onclick="ConsentManager.openSettings()">Настройки cookies</a>
+    <a onclick="ConsentManager.openSettings()">Cookie settings</a>
   </header>
 
   <main>
     <div class="block">
-      <p class="block-label">Согласия</p>
+      <p class="block-label">Consent status</p>
       <ul id="status-list">
-        <li><span style="color:#888;font-size:13px">Ожидание…</span></li>
+        <li><span style="color:#888;font-size:13px">Waiting…</span></li>
       </ul>
     </div>
 
     <div class="block">
-      <p class="block-label">Управление</p>
+      <p class="block-label">Actions</p>
       <div class="btn-row">
-        <button class="demo-btn" onclick="ConsentManager.openSettings()">Открыть настройки</button>
-        <button class="demo-btn demo-btn--reset" onclick="resetDemo()">Сбросить</button>
+        <button class="demo-btn" onclick="ConsentManager.openSettings()">Open settings</button>
+        <button class="demo-btn demo-btn--reset" onclick="resetDemo()">Reset</button>
       </div>
     </div>
 
     <div class="block">
-      <p class="block-label">Лог</p>
-      <div id="event-log">// ожидание события…</div>
+      <p class="block-label">onChange log</p>
+      <div id="event-log">// waiting for event…</div>
     </div>
   </main>
 
   <script src="src/consent.js"></script>
   <script>
     var LABELS = {
-      necessary:   'Необходимые',
-      analytics:   'Аналитика',
-      marketing:   'Маркетинг',
-      preferences: 'Настройки',
+      necessary:   'Necessary',
+      analytics:   'Analytics',
+      marketing:   'Marketing',
+      preferences: 'Preferences',
     };
 
     function renderStatus(choices) {
       var list = document.getElementById('status-list');
       if (!choices) {
-        list.innerHTML = '<li><span style="color:#888;font-size:13px">Не решено</span></li>';
+        list.innerHTML = '<li><span style="color:#888;font-size:13px">No decision yet</span></li>';
         return;
       }
       list.innerHTML = Object.keys(LABELS).map(function (cat) {
@@ -155,7 +148,7 @@
           '<span class="cat">' + LABELS[cat] + '</span>' +
           '<span class="status-text">' +
             '<span class="dot dot--' + (on ? 'yes' : 'no') + '"></span>' +
-            (on ? 'включено' : 'выключено') +
+            (on ? 'allowed' : 'denied') +
           '</span>' +
         '</li>';
       }).join('');
@@ -163,7 +156,7 @@
 
     function appendLog(choices) {
       var log = document.getElementById('event-log');
-      var ts = new Date().toLocaleTimeString('ru-RU');
+      var ts = new Date().toLocaleTimeString('en-GB');
       if (!choices) {
         log.innerHTML = '<span class="log-ts">' + ts + '</span>  reset\n\n' + log.innerHTML;
         return;

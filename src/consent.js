@@ -22,27 +22,23 @@
 
   const CATEGORIES = {
     necessary: {
-      label: 'Необходимые',
-      description:
-        'Обеспечивают базовую работу сайта (сессии, безопасность). Всегда включены.',
+      label: 'Necessary',
+      description: 'Enable core site functionality (sessions, security). Always on.',
       locked: true,
     },
     analytics: {
-      label: 'Аналитика',
-      description:
-        'Помогают понять, как посетители используют сайт (Google Analytics, Яндекс.Метрика и др.).',
+      label: 'Analytics',
+      description: 'Help understand how visitors use the site (Google Analytics, etc.).',
       locked: false,
     },
     marketing: {
-      label: 'Маркетинг',
-      description:
-        'Используются для показа персонализированной рекламы и ретаргетинга.',
+      label: 'Marketing',
+      description: 'Used for personalised advertising and retargeting.',
       locked: false,
     },
     preferences: {
-      label: 'Настройки',
-      description:
-        'Запоминают ваши предпочтения: язык, регион, тему оформления.',
+      label: 'Preferences',
+      description: 'Remember your settings: language, region, theme.',
       locked: false,
     },
   };
@@ -150,22 +146,22 @@
       var el = document.createElement('div');
       el.id = 'consent-banner';
       el.setAttribute('role', 'region');
-      el.setAttribute('aria-label', 'Управление файлами cookie');
+      el.setAttribute('aria-label', 'Cookie consent');
       el.innerHTML =
         '<div class="consent-banner__inner">' +
           '<div class="consent-banner__body">' +
             '<p class="consent-banner__text">' +
-              'Мы используем файлы cookie для обеспечения работы сайта, анализа трафика и ' +
-              'персонализации. Ваши данные не передаются третьим лицам без согласия. ' +
+              'We use cookies to keep the site running, analyse traffic, and personalise content. ' +
+              'Your data is never shared without consent. ' +
               '<a href="/privacy" class="consent-link" target="_blank" rel="noopener">' +
-                'Политика конфиденциальности' +
+                'Privacy policy' +
               '</a>' +
             '</p>' +
           '</div>' +
           '<div class="consent-banner__actions">' +
-            '<button class="consent-btn consent-btn--ghost" id="consent-btn-customize">Настроить</button>' +
-            '<button class="consent-btn consent-btn--outline" id="consent-btn-reject">Отклонить необязательные</button>' +
-            '<button class="consent-btn consent-btn--primary" id="consent-btn-accept">Принять все</button>' +
+            '<button class="consent-btn consent-btn--ghost" id="consent-btn-customize">Manage</button>' +
+            '<button class="consent-btn consent-btn--outline" id="consent-btn-reject">Reject optional</button>' +
+            '<button class="consent-btn consent-btn--primary" id="consent-btn-accept">Accept all</button>' +
           '</div>' +
         '</div>';
 
@@ -211,7 +207,7 @@
         return (
           '<div class="consent-row">' +
             '<div class="consent-row__info">' +
-              '<span class="consent-row__label">' + cat.label + (cat.locked ? ' <span class="consent-badge">Всегда вкл.</span>' : '') + '</span>' +
+              '<span class="consent-row__label">' + cat.label + (cat.locked ? ' <span class="consent-badge">Always on</span>' : '') + '</span>' +
               '<span class="consent-row__desc">' + cat.description + '</span>' +
             '</div>' +
             '<label class="consent-toggle' + (cat.locked ? ' consent-toggle--locked' : '') + '" aria-label="' + cat.label + '">' +
@@ -230,24 +226,24 @@
       overlay.id = 'consent-modal';
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-label', 'Настройки конфиденциальности');
+      overlay.setAttribute('aria-label', 'Privacy settings');
       overlay.innerHTML =
         '<div class="consent-modal__box" role="document">' +
-          '<button class="consent-modal__close" aria-label="Закрыть">' +
+          '<button class="consent-modal__close" aria-label="Close">' +
             '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">' +
               '<path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
             '</svg>' +
           '</button>' +
-          '<h2 class="consent-modal__title">Настройки конфиденциальности</h2>' +
+          '<h2 class="consent-modal__title">Privacy settings</h2>' +
           '<p class="consent-modal__subtitle">' +
-            'Выберите, какие категории cookies вы разрешаете. Необходимые файлы включены всегда.' +
+            'Choose which cookie categories you allow. Necessary cookies are always enabled.' +
           '</p>' +
           '<div class="consent-rows">' + rows + '</div>' +
           '<div class="consent-modal__actions">' +
-            '<button class="consent-btn consent-btn--ghost consent-btn--sm" id="modal-btn-reject">Отклонить необязательные</button>' +
+            '<button class="consent-btn consent-btn--ghost consent-btn--sm" id="modal-btn-reject">Reject optional</button>' +
             '<div class="consent-modal__actions-right">' +
-              '<button class="consent-btn consent-btn--outline consent-btn--sm" id="modal-btn-save">Сохранить выбор</button>' +
-              '<button class="consent-btn consent-btn--primary consent-btn--sm" id="modal-btn-accept">Принять все</button>' +
+              '<button class="consent-btn consent-btn--outline consent-btn--sm" id="modal-btn-save">Save choices</button>' +
+              '<button class="consent-btn consent-btn--primary consent-btn--sm" id="modal-btn-accept">Accept all</button>' +
             '</div>' +
           '</div>' +
         '</div>';
